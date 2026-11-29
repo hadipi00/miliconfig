@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تشخیص اتصال — MiliConfig</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: #080F0B;
+    color: #F5F8F1;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    padding: clamp(16px, 5vw, 40px) clamp(12px, 4vw, 24px);
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .card {
+    border: 1px solid #263D1B;
+    border-radius: 20px;
+    padding: clamp(20px, 5vw, 32px) clamp(16px, 4vw, 28px);
+    background: linear-gradient(180deg, rgba(183,227,74,0.05), rgba(8,15,11,0));
+  }
+  .head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .shield {
+    width: clamp(44px, 12vw, 56px); height: clamp(44px, 12vw, 56px);
+    border-radius: 12px; background: rgba(183,227,74,0.08);
+    display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  }
+  .shield svg { width: 60%; height: 60%; }
+  h1 { font-size: clamp(1.1rem, 5vw, 1.4rem); color: #F5F8F1; }
+  .ver { font-size: clamp(0.72rem, 3vw, 0.8rem); color: #B7E34A; direction: ltr; }
+  .sub { font-size: clamp(0.8rem, 3.4vw, 0.9rem); color: #A6B3A2; line-height: 1.9; margin: 10px 0 18px; }
+  .sec-title {
+    font-size: clamp(0.85rem, 3.6vw, 0.95rem); color: #B7E34A;
+    margin: 18px 0 8px; font-weight: 700;
+  }
+  .rows { display: flex; flex-direction: column; gap: 6px; }
+  .row {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: rgba(255,255,255,0.03); border: 1px solid #1C2B14;
+    border-radius: 10px; padding: 8px 12px; font-size: clamp(0.78rem, 3.3vw, 0.88rem);
+    line-height: 1.7;
+  }
+  .chip {
+    flex: 0 0 auto; margin-top: 2px; width: 12px; height: 12px; border-radius: 50%;
+  }
+  .chip.ok { background: #7BC96A; box-shadow: 0 0 6px rgba(123,201,106,0.6); }
+  .chip.fail { background: #E36A5A; box-shadow: 0 0 6px rgba(227,106,90,0.6); }
+  .chip.suspect { background: #E3B45A; box-shadow: 0 0 6px rgba(227,180,90,0.6); }
+  .chip.skip, .chip.pending { background: #4A5748; }
+  .lbl { color: #F5F8F1; font-weight: 600; }
+  .det { color: #A6B3A2; direction: ltr; unicode-bidi: plaintext; word-break: break-all; }
+  .ms { color: #5E6B59; direction: ltr; }
+  .cause {
+    border: 1px solid #3A2B14; background: rgba(227,180,90,0.06);
+    border-radius: 12px; padding: 12px 14px; line-height: 1.9;
+    font-size: clamp(0.82rem, 3.5vw, 0.92rem); color: #F5F8F1;
+  }
+  .cause .t { font-weight: 700; color: #E3B45A; margin-bottom: 4px; }
+  .cause .c { color: #A6B3A2; }
+  .suggest {
+    border: 1px solid #263D1B; background: rgba(123,201,106,0.06);
+    border-radius: 12px; padding: 12px 14px; line-height: 1.9; margin-top: 8px;
+    font-size: clamp(0.82rem, 3.5vw, 0.92rem); color: #F5F8F1;
+  }
+  .suggest .t { font-weight: 700; color: #7BC96A; margin-bottom: 4px; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+  button {
+    font: inherit; font-weight: 700; color: #080F0B;
+    background: #B7E34A; border: none; border-radius: 12px;
+    padding: 11px 10px; font-size: clamp(0.8rem, 3.4vw, 0.9rem); cursor: pointer;
+  }
+  button.ghost { background: transparent; color: #B7E34A; border: 1px solid #B7E34A; }
+  button.wide { grid-column: 1 / -1; }
+  button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.5; }
+  #details {
+    display: none; margin-top: 12px; white-space: pre-wrap; direction: ltr;
+    unicode-bidi: plaintext; font-size: 0.72rem; color: #8FA088;
+    background: rgba(255,255,255,0.03); border: 1px solid #1C2B14;
+    border-radius: 10px; padding: 10px 12px; word-break: break-all; max-height: 40vh; overflow: auto;
+  }
+  #toast {
+    display: none; position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    background: #B7E34A; color: #080F0B; font-weight: 700; border-radius: 10px;
+    padding: 9px 18px; font-size: 0.85rem; z-index: 9;
+  }
+  .hint { margin-top: 14px; font-size: clamp(0.7rem, 3vw, 0.78rem); color: #5E6B59; line-height: 1.8; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="wrap"><main class="card">
+    <div class="head">
+      <div class="shield" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B7E34A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.5 4 5.5v6c0 5 3.4 9.8 8 11 4.6-1.2 8-6 8-11v-6L12 2.5z"/>
+          <path d="M9 12.2l2 2 4-4.4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>اتصال برقرار نشد</h1>
+        <div class="ver" id="ver">MiliConfig</div>
+      </div>
+    </div>
+    <p class="sub">دسترسی به MiliConfig Pro در حال حاضر ممکن نیست. علت واقعی مشکل در ادامه از نتایج آزمایش‌های واقعی نمایش داده می‌شود.</p>
+
+    <div class="sec-title">وضعیت اتصال</div>
+    <div class="rows" id="rows">
+      <div class="row"><span class="chip pending"></span><div><span class="lbl">در حال بررسی…</span><div class="det">وضعیت‌ها پس از اولین آزمایش پر می‌شوند</div></div></div>
+    </div>
+
+    <div class="sec-title">علت احتمالی</div>
+    <div class="cause" id="cause"><div class="t">در حال بررسی…</div><div class="c">پس از اتمام آزمایش‌ها مشخص می‌شود</div></div>
+    <div class="suggest" id="suggest" style="display:none"></div>
+
+    <div class="btns">
+      <button onclick="retryAll()">بررسی مجدد اتصال</button>
+      <button onclick="testDns()">آزمایش DNS</button>
+      <button onclick="testServer()">آزمایش اتصال به سرور</button>
+      <button onclick="copyRep()">کپی گزارش تشخیصی</button>
+      <button class="wide ghost" onclick="toggleDetails()" id="detailsBtn">نمایش جزئیات فنی</button>
+    </div>
+    <pre id="details"></pre>
+    <p class="hint">گزارش تشخیصی فقط شامل وضعیت مراحل شبکه است؛ هیچ رمز، کلید یا محتوای کانفیگ در آن نیست و می‌توانید آن را برای توسعه‌دهنده بفرستید.</p>
+  </main></div>
+  <div id="toast"></div>
+<script>
+(function () {
+  var rows = document.getElementById('rows');
+  var detailsEl = document.getElementById('details');
+  var lastJson = null;
+  var bridge = window.MiliBridge || null;
+
+  try {
+    if (bridge && bridge.version) {
+      document.getElementById('ver').textContent = 'MiliConfig v' + bridge.version();
+    }
+  } catch (e) {}
+
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(function () { t.style.display = 'none'; }, 1800);
+  }
+
+  function chip(st) {
+    var s = document.createElement('span');
+    s.className = 'chip ' + (st || 'pending');
+    return s;
+  }
+
+  window.Diag = {
+    push: function (json) {
+      try {
+        lastJson = json;
+        rows.innerHTML = '';
+        var items = (json && json.items) || [];
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var row = document.createElement('div');
+          row.className = 'row';
+          row.appendChild(chip(it.st));
+          var body = document.createElement('div');
+          var d = document.createElement('div');
+          var html = '<span class="lbl">' + esc(it.label) + ': ' + esc(it.fa || it.st) + '</span>';
+          if (it.d) html += '<div class="det">' + esc(it.d) + '</div>';
+          if (it.ms > 0) html += '<span class="ms"> ' + it.ms + 'ms</span>';
+          d.innerHTML = html;
+          body.appendChild(d);
+          row.appendChild(body);
+          rows.appendChild(row);
+        }
+        var c = (json && json.cause) || {};
+        document.getElementById('cause').innerHTML =
+          '<div class="t">' + esc(c.title || '—') + '</div>' +
+          '<div class="c">' + esc(c.detail || '') + '</div>';
+        var sg = document.getElementById('suggest');
+        if (c.suggestion) {
+          sg.style.display = 'block';
+          sg.innerHTML = '<div class="t">پیشنهاد</div>' + esc(c.suggestion);
+        } else {
+          sg.style.display = 'none';
+        }
+        detailsEl.textContent = JSON.stringify(json, null, 2);
+      } catch (e) {}
+    }
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  window.retryAll = function () {
+    if (bridge && bridge.runDiag) bridge.runDiag();
+    if (bridge && bridge.retry) { setTimeout(function () { bridge.retry(); }, 400); }
+    else location.reload();
+  };
+  window.testDns = function () {
+    if (bridge && bridge.runDnsTest) { bridge.runDnsTest(); toast('آزمایش DNS انجام می‌شود…'); }
+  };
+  window.testServer = function () {
+    if (bridge && bridge.runServerTest) { bridge.runServerTest(); toast('آزمایش اتصال به سرور…'); }
+  };
+  window.copyRep = function () {
+    try {
+      if (bridge && bridge.copyReport) {
+        toast(bridge.copyReport() === 'ok' ? 'گزارش کپی شد' : 'کپی ناموفق بود');
+      }
+    } catch (e) {}
+  };
+  window.toggleDetails = function () {
+    var open = detailsEl.style.display === 'block';
+    detailsEl.style.display = open ? 'none' : 'block';
+    document.getElementById('detailsBtn').textContent =
+      open ? 'نمایش جزئیات فنی' : 'بستن جزئیات فنی';
+  };
+
+  // auto-run the real probe suite as soon as the page is up
+  setTimeout(function () {
+    try { if (bridge && bridge.runDiag) bridge.runDiag(); } catch (e) {}
+  }, 150);
+})();
+</script>
+</body>
+</html>

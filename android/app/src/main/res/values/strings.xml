@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App identity -->
+    <string name="app_name">MiliConfig</string>
+
+    <!-- Offline / error pages -->
+    <string name="offline_title">اتصال برقرار نشد</string>
+    <string name="offline_retry">تلاش دوباره</string>
+    <string name="offline_hint">اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="error_title">خطا در بارگذاری</string>
+
+    <!-- Splash stages (mapped to 15/45/75/92% + 100% on finish) -->
+    <string name="stage_init">راه‌اندازی MiliConfig…</string>
+    <string name="stage_connection">بررسی اتصال…</string>
+    <string name="stage_version">بررسی نسخهٔ برنامه…</string>
+    <string name="stage_loading">بارگذاری MiliConfig Pro…</string>
+
+    <!-- Update popup -->
+    <string name="update_title">به‌روزرسانی جدید رسید!</string>
+    <string name="update_version_chip">نسخهٔ %s</string>
+    <string name="update_whats_new">تغییرات این نسخه</string>
+    <string name="update_download">دانلود و نصب</string>
+    <string name="update_later">بعداً</string>
+    <string name="update_size_label">حجم</string>
+    <string name="update_downloading">در حال دانلود نسخهٔ جدید…</string>
+    <string name="update_preparing">در حال آماده‌سازی نصب…</string>
+    <string name="install_permission_explanation">برای نصب نسخهٔ جدید، اجازهٔ نصب از این برنامه را در تنظیمات فعال کنید و سپس دوباره تلاش کنید.</string>
+    <string name="download_started_toast">دانلود به‌روزرسانی آغاز شد</string>
+    <string name="download_done_toast">دانلود کامل شد؛ در حال آماده‌سازی نصب…</string>
+    <string name="download_failed_toast">دانلود یا بررسی فایل ناموفق بود؛ دوباره تلاش کنید</string>
+
+    <!-- Generic downloads from the site -->
+    <string name="site_download_toast">دانلود آغاز شد و در پوشهٔ Downloads ذخیره می‌شود</string>
+    <string name="version_installed_toast">نسخهٔ جدید MiliConfig نصب شد</string>
+</resources>

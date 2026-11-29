@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>MiliConfig</AssemblyName>
+    <RootNamespace>MiliConfig.App</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Version>1.0.10</Version>
+    <AssemblyVersion>1.0.10.0</AssemblyVersion>
+    <FileVersion>1.0.10.0</FileVersion>
+    <Product>MiliConfig Pro</Product>
+    <Description>MiliConfig Pro — secure WebView shell for Windows</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2739.15" />
+    <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MiliConfig.Core\MiliConfig.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- both files are embedded as <Resource> — no loose <Content> copies, so the
+         single-file publish output is exactly ONE exe with nothing beside it -->
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\logo-192.png" />
+  </ItemGroup>
+
+</Project>

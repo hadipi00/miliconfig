@@ -1,0 +1,19 @@
+# secrets — never commit
+.dev.vars
+*.jks
+*.keystore
+keystore/
+KEYSTORE_INFO.txt
+
+# build artifacts
+build/
+dist/
+out/
+bin/
+obj/
+node_modules/
+.wrangler/
+*.log
+
+# packaged release output
+release-out/

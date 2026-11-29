@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطا در بارگذاری — MiliConfig</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #080F0B;
+    color: #F5F8F1;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 6vw, 48px);
+  }
+  .card {
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    border: 1px solid #263D1B;
+    border-radius: 20px;
+    padding: clamp(28px, 7vw, 44px) clamp(20px, 6vw, 36px);
+    background: linear-gradient(180deg, rgba(183,227,74,0.05), rgba(8,15,11,0));
+  }
+  .shield {
+    width: clamp(56px, 16vw, 72px);
+    height: clamp(56px, 16vw, 72px);
+    margin: 0 auto 20px;
+    border-radius: 14px;
+    background: rgba(183,227,74,0.08);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .shield svg { width: 62%; height: 62%; }
+  h1 { font-size: clamp(1.2rem, 5.5vw, 1.6rem); color: #F5F8F1; margin-bottom: 12px; }
+  p  { font-size: clamp(0.85rem, 3.6vw, 0.95rem); line-height: 1.9; color: #A6B3A2; margin-bottom: 24px; }
+  button {
+    font: inherit;
+    font-weight: 700;
+    color: #080F0B;
+    background: #B7E34A;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 34px;
+    font-size: clamp(0.9rem, 4vw, 1rem);
+    cursor: pointer;
+  }
+  button:active { transform: scale(0.97); }
+  .hint { margin-top: 20px; font-size: clamp(0.72rem, 3vw, 0.8rem); color: #5E6B59; line-height: 1.8; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="shield" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#B7E34A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5 4 5.5v6c0 5 3.4 9.8 8 11 4.6-1.2 8-6 8-11v-6L12 2.5z"/>
+        <path d="M12 8.5v5"/><path d="M12 16.5h.01"/>
+      </svg>
+    </div>
+    <h1>خطا در بارگذاری</h1>
+    <p>در بارگذاری این بخش از MiliConfig Pro مشکلی پیش آمد. لطفاً دوباره تلاش کنید.</p>
+    <button onclick="if(window.MiliBridge&&window.MiliBridge.retry){MiliBridge.retry()}else{location.reload()}">تلاش دوباره</button>
+    <p class="hint">اگر مشکل ادامه داشت، اتصال اینترنت خود را بررسی کنید و دوباره وارد برنامه شوید.</p>
+    <p class="hint" id="diag" dir="ltr"></p>
+  </main>
+  <script>
+    try {
+      var d = document.getElementById('diag');
+      var parts = ['MiliConfig v' + (window.MiliBridge && window.MiliBridge.version ? window.MiliBridge.version() : '1.0.12')];
+      var extra = window.MiliBridge && window.MiliBridge.diag ? window.MiliBridge.diag() : '';
+      if (extra) parts.push(extra);
+      d.textContent = parts.join(' | ');
+    } catch (e) {}
+  </script>
+</body>
+</html>

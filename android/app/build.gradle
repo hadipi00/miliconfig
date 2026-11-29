@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ir.miliconfig.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "ir.miliconfig.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    // Build-time constants live in ir.miliconfig.app.Constants (no buildConfig
+    // fields) so the same sources compile identically under the manual
+    // aapt2+javac+d8 pipeline and under Gradle in Android Studio.
+    buildFeatures {
+        buildConfig false
+    }
+}
+
+// Vendored libs ONLY — no external repositories at compile time.
+// webkit-1.11.0.aar provides androidx.webkit ProxyController/ProxyConfig,
+// core-1.1.0.aar provides androidx.core.content.FileProvider,
+// annotation-1.2.0.jar provides androidx.annotation.
+dependencies {
+    implementation files('libs/webkit-1.11.0.aar')
+    implementation files('libs/core-1.1.0.aar')
+    implementation files('libs/annotation-1.2.0.jar')
+}

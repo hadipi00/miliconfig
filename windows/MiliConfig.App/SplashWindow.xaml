@@ -1,0 +1,65 @@
+<Window x:Class="MiliConfig.App.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MiliConfig Pro"
+        Width="460" Height="340"
+        WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" Topmost="True"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI, Tahoma">
+    <!-- v1.0.10 redesign: clean centered logo with arc spinner + breathing pulse, Persian
+         RTL status text with cross-fade, smoothly gliding progress bar (no orbit particles) -->
+    <Border CornerRadius="20" BorderBrush="#22B7E34A" BorderThickness="1">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#0C1811" Offset="0" />
+                <GradientStop Color="#080F0B" Offset="1" />
+            </LinearGradientBrush>
+        </Border.Background>
+        <Grid>
+            <!-- soft top glow -->
+            <Ellipse Width="380" Height="220" VerticalAlignment="Top" Margin="0,-100,0,0" Opacity="0.5">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#2EB7E34A" Offset="0" />
+                        <GradientStop Color="#00B7E34A" Offset="1" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <StackPanel VerticalAlignment="Center" Margin="0,0,0,12">
+                <!-- logo + spinner -->
+                <Grid Width="124" Height="124" HorizontalAlignment="Center">
+                    <Ellipse Width="112" Height="112" Stroke="#1FB7E34A" StrokeThickness="2.5" />
+                    <Path x:Name="SpinnerArc" Stroke="#B7E34A" StrokeThickness="3.5"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Data>
+                            <PathGeometry Figures="M 62 12 A 50 50 0 0 1 105.3 85" />
+                        </Path.Data>
+                        <Path.RenderTransform>
+                            <RotateTransform x:Name="SpinnerRotation" CenterX="62" CenterY="62" />
+                        </Path.RenderTransform>
+                    </Path>
+                    <Image Source="Assets/logo-192.png" Width="72" Height="72"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5">
+                        <Image.RenderTransform>
+                            <ScaleTransform x:Name="LogoPulse" ScaleX="1" ScaleY="1" />
+                        </Image.RenderTransform>
+                    </Image>
+                </Grid>
+
+                <TextBlock Text="MiliConfig Pro" FontSize="21" FontWeight="SemiBold"
+                           Foreground="{StaticResource BrandText}" HorizontalAlignment="Center" Margin="0,20,0,0" />
+                <TextBlock x:Name="VersionText" FontSize="12" Foreground="#66A6B3A2"
+                           HorizontalAlignment="Center" Margin="0,4,0,0" />
+
+                <ProgressBar x:Name="Progress" Style="{StaticResource SlimProgressBar}" Width="240" Height="4"
+                             Minimum="0" Maximum="100" Margin="0,18,0,0" HorizontalAlignment="Center" Value="0" />
+                <TextBlock x:Name="StatusText" FontSize="13" Foreground="{StaticResource BrandSecondaryText}"
+                           HorizontalAlignment="Center" Margin="0,12,0,0" FlowDirection="RightToLeft" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

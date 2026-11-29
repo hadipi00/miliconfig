@@ -1,0 +1,11 @@
+{
+  "name": "miliconfig-worker",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "wrangler": "^4.29.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261118.1": true
+  }
+}

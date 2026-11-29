@@ -1,0 +1,15 @@
+# MiliConfig worker — local development secrets (.dev.vars, gitignored).
+# Copy to .dev.vars and fill in real values. NEVER commit .dev.vars or put
+# real secrets in any source file.
+
+# GitFlic API token used by the release sync (POST /admin/api/v1/gitflic/sync).
+# Scopes: PROJECT_READ (verified working). Leave empty to skip GitFlic sync.
+GITFLIC_TOKEN=
+
+# Initial admin password for the dashboard. On first login it is migrated into
+# a PBKDF2-SHA256 hash (100000 iterations, 16-byte salt) stored in D1 — the
+# plaintext is never stored. If unset and no admin exists, login stays disabled.
+ADMIN_INITIAL_PASSWORD=
+
+# GitFlic project that releases are synced from (owner/alias).
+GITFLIC_PROJECT=mehdisedighinasab/miliconfig
