@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img" aria-label="MiliConfig shield">
+  <!-- PLACEHOLDER shield in brand palette — replace with the supplied shield logo when available -->
+  <defs>
+    <radialGradient id="g" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#B7E34A" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#B7E34A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="#080F0B"/>
+  <rect width="192" height="192" rx="42" fill="url(#g)"/>
+  <path d="M96 30 L131 42 V92 C131 116 117 132 96 146 C75 132 61 116 61 92 V42 Z"
+        fill="none" stroke="#B7E34A" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M96 46 L119 54 V92 C119 108 110 120 96 130 C82 120 73 108 73 92 V54 Z"
+        fill="none" stroke="#263D1B" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="96" cy="88" r="9" fill="#B7E34A"/>
+</svg>
