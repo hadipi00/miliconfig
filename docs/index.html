@@ -3,14 +3,215 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://mili.sacscsacscascsacsacscvfvdsvdsv.workers.dev">
-  <meta name="robots" content="noindex, nofollow">
-  <title>MiliConfig — پنل مدیریت</title>
-  <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="admin.css">
-  <script src="admin.js" defer></script>
+  <meta name="description" content="MiliConfig Pro — برنامه اختصاصی و سریع برای دسترسی مدیریت‌شده به پنل میلی‌کانفیگ، با به‌روزرسانی خودکار و اعلان‌های رسمی.">
+  <title>MiliConfig Pro — پوسته امن برای پنل میلی‌کانفیگ</title>
+  <link rel="icon" href="assets/logo-192.png">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-  <div id="app"></div>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo-192.png" alt="لوگوی MiliConfig Pro" width="36" height="36">
+        <span>MiliConfig Pro</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی">
+        <a href="#features">ویژگی‌ها</a>
+        <a href="#download">دانلود</a>
+        <a href="#guide">آموزش</a>
+        <a href="#faq">سوالات متداول</a>
+        <a href="#support">پشتیبانی</a>
+        <a class="btn btn-primary btn-sm" href="#download">دانلود</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- بخش قهرمان -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <img class="hero-logo" src="assets/logo-192.png" alt="لوگوی MiliConfig Pro" width="96" height="96">
+        <h1>MiliConfig Pro</h1>
+        <p class="hero-sub">برنامه اختصاصی و سریع برای دسترسی مدیریت‌شده به پنل میلی‌کانفیگ — به‌روزرسانی خودکار و اعلان‌های رسمی</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download" data-scroll>دانلود برای دستگاه من</a>
+          <a class="btn btn-ghost" href="https://github.com/hadipi00/miliconfig" target="_blank" rel="noopener">مخزن گیت‌هاب پروژه</a>
+        </div>
+        <p class="hero-note" id="detectNote" hidden></p>
+      </div>
+    </section>
+
+    <!-- ویژگی‌ها -->
+    <section class="section" id="features">
+      <div class="container">
+        <h2>ویژگی‌ها</h2>
+        <p class="section-sub">هرچیزی که برای یک دسترسی پایدار، امن و بی‌دردسر به پنل نیاز دارید — بدون ابزارهای جانبی و بدون تنظیمات پیچیده.</p>
+        <div class="grid features-grid">
+          <article class="feature-card">
+            <h3>پوسته بومی امن</h3>
+            <p>محتوای پنل در WebView بومی نمایش داده می‌شود؛ بدون مرورگر خارجی، بدون تب‌های اضافه و با تجربه‌ای یکپارچه و سریع.</p>
+          </article>
+          <article class="feature-card">
+            <h3>دسترسی پایدار و سریع</h3>
+            <p>برنامه سبک و کم‌حجم است؛ نصب می‌کنید، باز می‌کنید و مستقیم داخل پنل هستید — بدون تنظیمات اضافه و بدون ابزارهای جانبی.</p>
+          </article>
+          <article class="feature-card">
+            <h3>به‌روزرسانی خودکار امن</h3>
+            <p>برنامه خودش نسخه جدید را پیدا می‌کند، فایل را دانلود و سلامت آن را پیش از نصب بررسی می‌کند — همه‌چیز با یک ضربه.</p>
+          </article>
+          <article class="feature-card">
+            <h3>اعلان‌های رسمی</h3>
+            <p>اطلاع‌رسانی نسخه‌های جدید، بازه‌های نگهداری و وقفه‌های سرویس مستقیماً از سرور رسمی — بدون واتساپ و کانال‌های غیررسمی.</p>
+          </article>
+          <article class="feature-card">
+            <h3>آمار ناشناس و محترمانه</h3>
+            <p>هیچ IMEI، MAC یا شماره سریالی جمع نمی‌شود؛ فقط یک شناسه ناشناس برای شمارش نصب‌ها و رویدادهای اجرا استفاده می‌شود.</p>
+          </article>
+          <article class="feature-card">
+            <h3>نصب‌های چندگانه مدیریت‌شده</h3>
+            <p>چند نصب روی دستگاه‌های مختلف را به‌سادگی مدیریت کنید؛ وضعیت نسخه و اعلان‌های هر نصب جداگانه دیده می‌شود.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- دانلود -->
+    <section class="section" id="download">
+      <div class="container">
+        <h2>دانلود</h2>
+        <p class="section-sub">آخرین نسخه رسمی هر کانال مستقیماً از مخزن رسمی گیت‌هاب (GitHub) دریافت می‌شود؛ فایل‌ها همیشه از Releases همان مخزن عرضه می‌شوند.</p>
+        <div class="dl-tabs" id="dlTabs" role="tablist" aria-label="انتخاب دستی پلتفرم">
+          <button type="button" role="tab" data-tab="android">اندروید</button>
+          <button type="button" role="tab" data-tab="installer">ویندوز نصب‌کننده</button>
+          <button type="button" role="tab" data-tab="portable">ویندوز پرتابل</button>
+        </div>
+        <div class="grid dl-grid">
+          <article class="dl-card" id="card-android" data-channel="android">
+            <h3>اندروید</h3>
+            <div class="dl-badge">فایل APK</div>
+            <div class="recommended-tag" hidden>پیشنهادی برای شما</div>
+            <ul class="dl-meta">
+              <li>نسخه: <span data-field="version">—</span></li>
+              <li>حجم: <span data-field="size">—</span></li>
+            </ul>
+            <a class="btn btn-primary dl-btn" data-field="btn" href="#download" target="_blank" rel="noopener">دانلود</a>
+          </article>
+          <article class="dl-card" id="card-installer" data-channel="installer">
+            <h3>ویندوز</h3>
+            <div class="dl-badge">نصب‌کننده</div>
+            <div class="recommended-tag" hidden>پیشنهادی برای شما</div>
+            <ul class="dl-meta">
+              <li>نسخه: <span data-field="version">—</span></li>
+              <li>حجم: <span data-field="size">—</span></li>
+            </ul>
+            <a class="btn btn-primary dl-btn" data-field="btn" href="#download" target="_blank" rel="noopener">دانلود</a>
+          </article>
+          <article class="dl-card" id="card-portable" data-channel="portable">
+            <h3>ویندوز پرتابل</h3>
+            <div class="dl-badge">پرتابل بدون نصب</div>
+            <div class="recommended-tag" hidden>پیشنهادی برای شما</div>
+            <ul class="dl-meta">
+              <li>نسخه: <span data-field="version">—</span></li>
+              <li>حجم: <span data-field="size">—</span></li>
+            </ul>
+            <a class="btn btn-primary dl-btn" data-field="btn" href="#download" target="_blank" rel="noopener">دانلود</a>
+          </article>
+        </div>
+        <p class="dl-hint">نسخه‌ای که با دستگاه شما مطابقت دارد به‌صورت خودکار با نشان «پیشنهادی برای شما» مشخص می‌شود؛ انتخاب دستی از تب‌های بالا هم همیشه در دسترس است.</p>
+      </div>
+    </section>
+
+    <!-- راهنمای نصب -->
+    <section class="section" id="guide">
+      <div class="container">
+        <h2>راهنمای نصب</h2>
+        <p class="section-sub">نصب هر نسخه کمتر از دو دقیقه طول می‌کشد؛ مراحل زیر را دنبال کنید.</p>
+        <details class="guide-item">
+          <summary>نصب روی اندروید</summary>
+          <ol>
+            <li>در تنظیمات اندروید، برای برنامه‌ای که فایل را با آن دانلود می‌کنید اجازه «نصب از منابع ناشناس» فعال کنید.</li>
+            <li>فایل APK را با دکمه دانلود بخش بالا دریافت و باز کنید.</li>
+            <li>روی «نصب» بزنید، پس از پایان نصب برنامه را اجرا کنید. اطلاعات برنامه شما در طول به‌روزرسانی‌ها حفظ می‌شود.</li>
+          </ol>
+        </details>
+        <details class="guide-item">
+          <summary>نصب روی ویندوز (نصب‌کننده)</summary>
+          <ol>
+            <li>فایل نصب‌کننده را دانلود و اجرا کنید.</li>
+            <li>مراحل نصب را با زدن Next دنبال کنید تا نصب کامل شود.</li>
+            <li>برنامه را از منوی استارت اجرا کنید؛ تنظیمات شما در مسیر <code>%APPDATA%\MiliConfig</code> نگهداری می‌شود.</li>
+          </ol>
+        </details>
+        <details class="guide-item">
+          <summary>نسخه پرتابل (بدون نصب)</summary>
+          <ol>
+            <li>فایل ZIP را دانلود و در پوشه دلخواه استخراج کنید.</li>
+            <li>فایل <code>MiliConfig.exe</code> را اجرا کنید — نیازی به نصب نیست.</li>
+            <li>تنظیمات در مسیر <code>%APPDATA%\MiliConfig</code> ذخیره می‌شود و با جابه‌جایی پوشه برنامه از بین نمی‌رود.</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- سوالات متداول -->
+    <section class="section" id="faq">
+      <div class="container">
+        <h2>سوالات متداول</h2>
+        <details class="faq-item">
+          <summary>MiliConfig چیست؟</summary>
+          <p>MiliConfig Pro یک برنامه اختصاصی برای دسترسی سریع و مدیریت‌شده به پنل میلی‌کانفیگ است؛ به‌جای مرورگر، پنل مستقیم داخل خود برنامه باز می‌شود و به‌روزرسانی‌ها و اعلان‌ها هم خودکار می‌رسند.</p>
+        </details>
+        <details class="faq-item">
+          <summary>آیا برنامه تنظیمات دستگاه من را تغییر می‌دهد؟</summary>
+          <p>خیر — هیچ تنظیمی در دستگاه شما تغییر نمی‌کند، هیچ سرویس اضافه‌ای فعال نمی‌شود و برنامه فقط خودش را به‌روزرسانی می‌کند. کافی است MiliConfig را نصب و اجرا کنید.</p>
+        </details>
+        <details class="faq-item">
+          <summary>چه داده‌هایی جمع می‌شود؟</summary>
+          <p>فقط یک شناسه ناشناس نصب، شماره نسخه برنامه و رویدادهای اجرا (مانند اجرای برنامه یا بررسی به‌روزرسانی) — بدون هیچ اطلاعات شخصی مانند IMEI، MAC یا شماره سریال. جزئیات کامل در سیاست حفظ حریم خصوصی پروژه آمده است.</p>
+        </details>
+        <details class="faq-item">
+          <summary>به‌روزرسانی چگونه امن است؟</summary>
+          <p>پس از دانلود، سلامت فایل به‌صورت خودکار بررسی می‌شود و فقط در صورت تایید نصب انجام می‌شود؛ فایل‌ها همیشه از مخزن رسمی پروژه دریافت می‌شوند.</p>
+        </details>
+        <details class="faq-item">
+          <summary>آیا اپ باز است؟</summary>
+          <p>بله — سورس کامل پروژه به‌صورت عمومی در <a href="https://github.com/hadipi00/miliconfig" target="_blank" rel="noopener">مخزن گیت‌هاب</a> در دسترس است و می‌توانید روند ساخت و انتشار را بازبینی کنید.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- پشتیبانی -->
+    <section class="section" id="support">
+      <div class="container">
+        <h2>پشتیبانی</h2>
+        <p>برای گزارش خطا، درخواست ویژگی یا پرسش‌های فنی از یکی از راه‌های زیر استفاده کنید. سریع‌ترین راه ثبت «Issue» در مخزن گیت‌هاب است؛ پیام‌های تلگرام نیز بررسی می‌شوند.</p>
+        <div class="support-links">
+          <a class="btn btn-ghost" href="https://github.com/hadipi00/miliconfig" target="_blank" rel="noopener">مخزن گیت‌هاب پروژه</a>
+          <a class="btn btn-ghost" href="https://t.me/mehdisedighinasab" target="_blank" rel="noopener">تلگرام: @mehdisedighinasab</a>
+        </div>
+        <p class="support-note">پیش از ثبت گزارش، نسخه برنامه و پلتفرم خود را ذکر کنید تا پاسخ سریع‌تری بگیرید.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© MiliConfig — تمام حقوق محفوظ است.</div>
+      <div class="footer-love">ساخته‌شده با علاقه برای کاربران فارسی‌زبان</div>
+      <div class="footer-links">
+        <a href="#features">ویژگی‌ها</a>
+        <a href="#download">دانلود</a>
+        <a href="https://github.com/hadipi00/miliconfig" target="_blank" rel="noopener">GitHub</a>
+        <a href="/" rel="noopener">وب‌سایت</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js" defer></script>
 </body>
 </html>
